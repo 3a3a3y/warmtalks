@@ -1,0 +1,114 @@
+/* Navigation layout and colors from site/index.html in WarmTalks-site-transfer.zip. */
+.topbar {
+  --menu-lime: #dce77e;
+  --menu-olive: #3f4738;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(63, 71, 56, .94);
+  color: #fff;
+  backdrop-filter: blur(18px);
+}
+
+.topbar .site-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 26px;
+  min-height: 70px;
+}
+
+.topbar .brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 21px;
+}
+
+.topbar .brand span { color: var(--menu-lime); }
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-nav-links a { padding: 10px 0; white-space: nowrap; }
+.site-nav-links a:hover { color: #fff; }
+.site-nav-links .site-nav-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--menu-lime);
+  border-radius: 999px;
+  background: rgba(220, 231, 126, .12);
+  color: var(--menu-lime);
+  font-weight: 700;
+}
+.site-nav-switch:hover { background: var(--menu-lime); color: var(--menu-olive) !important; }
+
+.site-nav-actions { display: flex; align-items: center; gap: 10px; }
+.site-nav-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 17px;
+  border-radius: 999px;
+  background: var(--menu-lime);
+  color: #181511;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.site-nav-buy:hover { background: #e7ef9d; }
+
+.site-menu-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+
+.site-menu-button span { display: block; width: 18px; height: 1px; margin: 5px auto; background: currentColor; }
+.site-mobile-menu { display: none; }
+.topbar :is(a, button):focus-visible { outline-color: var(--menu-lime); }
+html { scroll-padding-top: 86px; }
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .topbar .site-nav { gap: 16px; }
+  .site-nav-links { gap: 14px; }
+  .site-nav-links .site-nav-switch { padding-inline: 9px; }
+}
+
+@media (max-width: 960px) {
+  .topbar .site-nav { grid-template-columns: 1fr auto; min-height: 64px; }
+  .site-nav-links, .site-nav-buy { display: none; }
+  .site-menu-button { display: inline-block; }
+  .site-mobile-menu:not([hidden]) {
+    display: grid;
+    gap: 6px;
+    max-height: min(70vh, 460px);
+    overflow-y: auto;
+    padding: 10px var(--gutter) 22px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    background: var(--menu-olive);
+  }
+  .site-mobile-menu a { padding: 10px 0; color: rgba(255, 255, 255, .76); font-weight: 600; }
+  .site-mobile-menu .site-nav-switch {
+    justify-self: start;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--menu-lime);
+    color: var(--menu-olive);
+    font-weight: 700;
+  }
+}

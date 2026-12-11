@@ -1,0 +1,136 @@
+[data-garland] { position: relative; }
+
+.holiday-garland {
+  --drop: 25px;
+  --wire: #6c6350;
+  position: absolute;
+  top: 12px;
+  right: var(--gutter, 5%);
+  width: min(45%, 480px);
+  height: calc(var(--drop) + 15px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.holiday-garland::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--drop)) 0 auto;
+  height: calc(2 * var(--drop));
+  border-bottom: 1px solid var(--wire);
+  border-radius: 50%;
+}
+
+[data-garland="wide"] > .holiday-garland {
+  --wire: #a9a48a;
+  top: 4px;
+  right: 0;
+  width: 100%;
+}
+
+button.holiday-garland {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button.holiday-garland:focus-visible { outline-offset: -2px; }
+button.holiday-garland[aria-disabled="true"] { cursor: default; }
+
+.holiday-bulb {
+  position: absolute;
+  top: calc(var(--drop) * var(--sag) - 1px);
+  left: var(--x);
+  width: 7px;
+  height: 11px;
+  border: 1px solid rgba(98, 72, 42, .24);
+  border-radius: 45% 45% 55% 55%;
+  background: var(--color);
+  box-shadow: 0 0 6px 2px var(--color);
+  transform: translateX(-50%) rotate(var(--tilt));
+  transform-origin: top center;
+  opacity: .74;
+  animation: holiday-twinkle var(--period) var(--delay) ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.holiday-bulb::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 3px;
+  top: -2px;
+  left: 0;
+  border-radius: 1px;
+  background: #5a5545;
+}
+
+.holiday-visible .holiday-bulb { animation-play-state: running; }
+
+.is-burned-out .holiday-bulb {
+  animation: none;
+  opacity: .7;
+  background: #656156;
+  box-shadow: none;
+}
+
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: .6; box-shadow: 0 0 5px 1px var(--color); }
+  42% { opacity: 1; box-shadow: 0 0 11px 3px var(--color); }
+  72% { opacity: .78; box-shadow: 0 0 7px 2px var(--color); }
+}
+
+.holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-snowflake {
+  position: absolute;
+  inset: 0 auto 0 var(--flake-x);
+  width: var(--flake-size);
+  animation: holiday-fall var(--flake-duration) var(--flake-delay) linear infinite paused;
+}
+
+.holiday-snowflake::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #fffaf3;
+  box-shadow: 0 0 3px rgba(255, 250, 243, .44);
+}
+
+.story-scenes .holiday-garland { --wire: #6c6350; }
+
+.story-scenes .holiday-snowflake::before {
+  box-shadow: 0 1px 2px rgba(51, 63, 89, .55);
+}
+
+.holiday-visible .holiday-snowflake { animation-play-state: running; }
+
+@keyframes holiday-fall {
+  0% { transform: translate3d(0, -2%, 0); opacity: 0; }
+  12%, 76% { opacity: .58; }
+  100% { transform: translate3d(var(--flake-drift), 100%, 0); opacity: 0; }
+}
+
+@media (max-width: 760px) {
+  .holiday-garland { --drop: 15px; top: 8px; width: min(68%, 315px); }
+  .holiday-bulb { width: 6px; height: 9px; }
+  [data-garland="wide"] .holiday-bulb:nth-child(even) { display: none; }
+  .holiday-snowflake:nth-child(n+21) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb { animation: none; }
+  .holiday-snow { display: none; }
+}
