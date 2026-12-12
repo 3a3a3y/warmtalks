@@ -190,6 +190,19 @@
 </main>
 
 <footer class="wrap"><a href="#" class="brand"><span class="brand-mark">✳</span><span>тёплые&nbsp;разговоры</span></a><span>Авторская игра Полины Соколовой</span><nav class="footer-editions" aria-label="Другие версии"><a href="https://warmtalks.ru/">Детская версия ↗</a><a href="https://warmtalks.ru/vzroslye.html">Взрослая версия ↗</a></nav></footer>
-<script src="fallback.js?v=room1"></script><script src="app.js?v=room1"></script><script src="house.js?v=room1"></script><script src="atelier/vendor/gsap.min.js"></script><script src="atelier/vendor/ScrollTrigger.min.js"></script><script src="cover-light.js?v=room1"></script></body></html>
+<script src="fallback.js?v=room1"></script><script>
+(() => {
+  const bundle = new URLSearchParams(location.search).get('bundle');
+  if (!['new-year', 'kids', 'adults', 'all'].includes(bundle)) return;
+  const isDuo = bundle === 'kids' || bundle === 'adults';
+  const options = document.getElementById('bundle-options');
+  const choice = options.querySelector('input[name="bundle"][value="' + (isDuo ? 'duo' : bundle) + '"]');
+  if (choice) { choice.checked = true; choice.defaultChecked = true; }
+  if (isDuo) {
+    const extra = options.querySelector('input[name="extra-edition"][value="' + bundle + '"]');
+    if (extra) { extra.checked = true; extra.defaultChecked = true; }
+  }
+})();
+</script><script src="app.js?v=room1"></script><script src="house.js?v=room1"></script><script src="atelier/vendor/gsap.min.js"></script><script src="atelier/vendor/ScrollTrigger.min.js"></script><script src="cover-light.js?v=room1"></script></body></html>
 
 
