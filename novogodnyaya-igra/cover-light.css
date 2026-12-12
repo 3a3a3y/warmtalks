@@ -1,0 +1,39 @@
+/* A short illuminated entrance, then static lights until the next interaction. */
+.winter-cover.wt-dusk{background:#092932;--lit:0;isolation:isolate}
+.winter-cover.wt-dusk:before{background:linear-gradient(90deg,#08272f 4%,#0b2d33fa 28%,#0a2931c9 44%,#0924324a 68%,#08253130),linear-gradient(#041722b3,transparent 42%,#0c23304d)}
+.winter-cover.wt-dusk:after{background:linear-gradient(transparent,#0b2433b5);height:90px}
+.wt-dusk .cover-copy{padding-top:105px}
+.wt-dusk .cover-product img{filter:saturate(calc(.58 + var(--lit)*.47)) brightness(calc(.46 + var(--lit)*.56))}
+
+.wt-dusk .eyebrow,.wt-dusk .cover-copy h1 em{color:#ffdc9e}
+.wt-dusk .cover-copy h1 em{transition:color 1.2s,text-shadow 1.2s;color:#d9dad0}
+.wt-dusk.wt-lit .cover-copy h1 em{color:#ffdf9f;text-shadow:0 0 18px #ffa53945}
+.wt-dusk .cover-try{background:#ffd596;color:#11292c}
+.wt-dusk .cover-buy{background:#0b283091}
+.wt-dusk .cover-product{touch-action:pan-y pinch-zoom}
+.wt-light-layer{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.wt-dusk .wt-light-layer{mix-blend-mode:screen}
+.wt-dusk .cover-copy{z-index:4}
+@media(max-width:1040px){
+ .winter-cover.wt-dusk:before{background:radial-gradient(ellipse at 38% 30%,#174146,transparent 77%)}
+ .wt-dusk .cover-copy{padding-top:76px}
+ .wt-dusk .cover-product{margin-inline:auto}
+ .wt-dusk .cover-product img{object-position:center 48%}
+ .wt-dusk .cover-copy{margin-inline:auto}
+ .wt-dusk .cover-actions{margin-top:16px}
+}
+@media(max-width:520px){
+ .wt-dusk .cover-formats{font-size:13px}
+ .wt-dusk .cover-actions a{width:100%;min-height:44px}
+ .wt-dusk .cover-copy{padding-top:68px}
+ .wt-dusk #cover-title{font-size:clamp(28px,7.9vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .wt-dusk .cover-product img,.wt-dusk .cover-copy h1 em{transition:none}
+}
+
+@media(max-width:520px){
+ .wt-dusk .cover-copy .cover-lead{font-size:16px;line-height:1.42}
+ .wt-dusk .cover-actions{margin-top:11px;gap:6px}
+ .wt-dusk .cover-product{margin-top:11px}
+}
