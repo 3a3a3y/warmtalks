@@ -1222,6 +1222,20 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 .hero .seasonal-edition:focus-visible,.mobile-menu .seasonal-menu:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .mobile-menu .seasonal-menu{color:#fff2df;font-weight:700}
 </style>
+
+<style id="season-bundle-style">
+.season-picker{max-width:820px;margin:2.1rem auto 2.8rem;padding:clamp(16px,4vw,32px);border:1px solid #dcd0bf;border-radius:22px;background:#fffcf6;color:#352b28;text-align:left;overflow-wrap:anywhere}
+.season-picker h3{margin:0 0 .45rem;font-size:clamp(23px,3.8vw,33px);line-height:1.16;color:#352b28}
+.season-picker p{margin:0 0 1.15rem;font-size:.95rem;line-height:1.5;color:#554540}
+.season-picker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:0}
+.season-picker-list a{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.65rem .85rem;color:#362a27;background:#fff;border:1px solid #dcd0bf;border-radius:10px;text-decoration:none;line-height:1.25}
+.season-picker-list a:hover{border-color:#884747;background:#fff3e5}
+.season-picker-list a:focus-visible,.season-picker-intro a:focus-visible{outline:2px solid #713739;outline-offset:3px}
+.season-picker-list strong{white-space:nowrap;color:#672b31;font-variant-numeric:tabular-nums}
+.season-picker p.season-picker-intro{margin:1rem 0 0}.season-picker-intro a{color:#672b31;text-decoration:underline;text-underline-offset:.18em}
+#one-game{scroll-margin-top:94px}
+@media (max-width:610px){.season-picker-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -1236,7 +1250,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <a class="nav-switch" href="https://warmtalks.ru/">С&nbsp;детьми</a>
 </div>
 <div class="nav-actions">
-<a class="btn btn-primary btn-small" href="#kupit">Сыграть сегодня</a>
+<a class="btn btn-primary btn-small" href="#kupit">Выбрать игру</a>
 <button aria-label="Открыть меню" class="menu-btn" data-menu-button="" type="button">
 <span></span><span></span><span></span>
 </button>
@@ -1250,7 +1264,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <a href="#vnutri">Когда играть</a>
 <a href="#kak-igrat">Как играть</a>
 <a href="#otzyvy">Отзывы</a>
-<a href="#kupit">Сыграть сегодня</a>
+<a href="#kupit">Выбрать игру</a>
 <a class="mobile-switch" href="https://warmtalks.ru/">Детская версия</a>
 </div>
 </header>
@@ -1265,7 +1279,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
             Без неловкого <strong>«как дела»</strong>: карточка делает первый шаг.
           </p>
 <div class="hero-actions">
-<a onclick="try{ym(110391405,'reachGoal','buy_digital')}catch(e){}" class="btn btn-primary" href="#kupit">Получить PDF сразу</a>
+<a class="btn btn-primary" href="#kupit">Выбрать игру</a>
 <a class="btn" href="#primer">Попробовать вопрос</a>
 </div>
 <a class="seasonal-edition" href="/novogodnyaya-igra/"><span aria-hidden="true">✦</span> Новогодняя семейная игра <span aria-hidden="true">↗</span></a>
@@ -1405,7 +1419,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <p class="pin-more" data-pin-bridge hidden>Понравился вопрос? Таких внутри ещё&nbsp;89.</p>
 <div class="hero-actions" data-sample-actions="">
 <button class="btn" data-next-question="" type="button">Показать другой вопрос</button>
-<a class="btn btn-primary" href="#kupit">Хочу такие карточки</a>
+<a class="btn btn-primary" href="#kupit">Выбрать игру</a>
 </div>
 </div>
 </div>
@@ -1510,7 +1524,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <div class="check">Печатная коробочка 1800 ₽</div>
 </div>
 <div class="hero-actions">
-<a class="btn btn-primary" href="#kupit">Выбрать формат</a>
+<a class="btn btn-primary" href="#kupit">Выбрать игру</a>
 <a class="btn" href="#faq">Вопросы и ответы</a>
 </div>
 </div>
@@ -1560,8 +1574,21 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
             Электронная версия открывается сразу после оплаты. Можно играть с экрана телефона, отправить PDF близкому человеку или распечатать карточки дома.
           </p>
 </div>
+
+<section class="season-picker" aria-labelledby="season-picker-title">
+  <h3 id="season-picker-title">Выберите одну игру или набор</h3>
+  <p>Возьмите одну игру, добавьте к ней новогоднюю или соберите все три.</p>
+  <ul class="season-picker-list">
+    <li><a href="#one-game"><span>Взрослая игра</span><strong>850&nbsp;₽</strong></a></li>
+    <li><a href="/novogodnyaya-igra/?bundle=new-year#buy"><span>Новогодняя игра</span><strong>600&nbsp;₽</strong></a></li>
+<li><a href="/novogodnyaya-igra/?bundle=adults#buy"><span>Новогодняя + взрослая</span><strong>1&nbsp;300&nbsp;₽</strong></a></li>
+<li><a href="/novogodnyaya-igra/?bundle=kids#buy"><span>Новогодняя + детская</span><strong>1&nbsp;300&nbsp;₽</strong></a></li>
+<li><a href="/novogodnyaya-igra/?bundle=all#buy"><span>Все три игры</span><strong>1&nbsp;600&nbsp;₽</strong></a></li>
+  </ul>
+  <p class="season-picker-intro"><a href="/novogodnyaya-igra/">Посмотреть новогоднюю игру и примеры вопросов&nbsp;↗</a></p>
+</section>
 <div class="pricing">
-<article class="price-card primary reveal">
+<article class="price-card primary reveal" id="one-game">
 <div class="price-label">Лучший выбор</div>
 <h3>Электронная версия PDF</h3>
 <div class="price">
@@ -1700,7 +1727,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <h2>Вместо ещё одного разговора про дела – вопрос, после которого человек рядом станет ближе.</h2>
 <p>Скачайте PDF, выберите одну карточку и начните с одной карточки. Иногда близость возвращается не большим разговором, а одним точным вопросом.</p>
 <div class="hero-actions">
-<a onclick="try{ym(110391405,'reachGoal','buy_digital')}catch(e){}" class="btn btn-primary" href="#kupit">Получить игру</a>
+<a class="btn btn-primary" href="#kupit">Выбрать игру</a>
 <a class="btn" href="#primer">Посмотреть вопрос</a>
 </div>
 </div>
@@ -1718,7 +1745,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <ul class="footer-list">
 <li><a href="#vnutri">Когда играть</a></li>
 <li><a href="#kak-igrat">Как играть</a></li>
-<li><a href="#kupit">Купить</a></li>
+<li><a href="#kupit">Выбрать игру</a></li>
 <li><a href="https://warmtalks.ru/">С детьми</a></li>
 <li><a href="/novogodnyaya-igra/">Новогодняя игра</a></li>
 </ul>
@@ -1746,7 +1773,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <strong>PDF сразу после оплаты</strong>
 <span>Можно сыграть сегодня вечером</span>
 </div>
-<a onclick="try{ym(110391405,'reachGoal','buy_digital')}catch(e){}" class="btn btn-primary btn-small" href="#kupit">Получить</a>
+<a class="btn btn-primary btn-small" href="#kupit">Выбрать игру</a>
 </div>
 <script>
     const questions = [
