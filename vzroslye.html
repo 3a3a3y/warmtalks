@@ -1251,7 +1251,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <a href="#vnutri">Когда играть</a>
 <a href="#otzyvy">Отзывы</a>
 <a href="#faq">FAQ</a>
-<a class="nav-switch" href="https://warmtalks.ru/">С&nbsp;детьми</a>
+<a class="nav-switch" href="https://warmtalks.ru/deti/">С&nbsp;детьми</a>
 </div>
 <div class="nav-actions">
 <a class="btn btn-primary btn-small" href="#kupit">Выбрать игру</a>
@@ -1262,14 +1262,14 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 </nav>
 </div>
 <div class="mobile-menu" data-mobile-menu="">
-<a class="seasonal-menu" href="/novogodnyaya-igra/">Новогодняя семейная игра ↗</a>
+<a class="seasonal-menu" href="/">Новогодняя семейная игра ↗</a>
 <a href="#zachem">Зачем нужна игра</a>
 <a href="#primer">Попробовать вопрос</a>
 <a href="#vnutri">Когда играть</a>
 <a href="#kak-igrat">Как играть</a>
 <a href="#otzyvy">Отзывы</a>
 <a href="#kupit">Выбрать игру</a>
-<a class="mobile-switch" href="https://warmtalks.ru/">Детская версия</a>
+<a class="mobile-switch" href="https://warmtalks.ru/deti/">Детская версия</a>
 </div>
 </header>
 <main id="top">
@@ -1286,7 +1286,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <a class="btn btn-primary" href="#kupit">Выбрать игру</a>
 <a class="btn" href="#primer">Попробовать вопрос</a>
 </div>
-<a class="seasonal-edition" href="/novogodnyaya-igra/"><span aria-hidden="true">✦</span> Новогодняя семейная игра <span aria-hidden="true">↗</span></a>
+<a class="seasonal-edition" href="/"><span aria-hidden="true">✦</span> Новогодняя семейная игра <span aria-hidden="true">↗</span></a>
 <div aria-label="Ключевые факты" class="micro-proof">
 <span><b>90</b> вопросов</span>
 <span><b>5–7</b> карточек на вечер</span>
@@ -1569,7 +1569,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 </div>
 </div>
 </section>
-<section class="section section-tight child-version"><div class="wrap"><div class="child-version-card reveal"><div class="child-version-copy"><div class="section-kicker">Есть детская версия</div><h2>Для разговоров с детьми примерно от пяти лет.</h2><p>90 бережных вопросов, которые помогают узнавать, о чём ребёнок мечтает, что чувствует и каким видит мир.</p><a class="btn btn-primary" href="https://warmtalks.ru/">Познакомиться с детской версией</a></div><div aria-hidden="true" class="child-version-badge"><span>Тёплые разговоры</span><strong>с детьми</strong></div></div></div></section><section class="section section-alt" id="kupit">
+<section class="section section-tight child-version"><div class="wrap"><div class="child-version-card reveal"><div class="child-version-copy"><div class="section-kicker">Есть детская версия</div><h2>Для разговоров с детьми примерно от пяти лет.</h2><p>90 бережных вопросов, которые помогают узнавать, о чём ребёнок мечтает, что чувствует и каким видит мир.</p><a class="btn btn-primary" href="https://warmtalks.ru/deti/">Познакомиться с детской версией</a></div><div aria-hidden="true" class="child-version-badge"><span>Тёплые разговоры</span><strong>с детьми</strong></div></div></div></section><section class="section section-alt" id="kupit">
 <div class="wrap">
 <div class="section-head reveal" style="text-align: center; display: block; max-width: 820px; margin-left: auto; margin-right: auto;">
 <div class="section-kicker" style="justify-content: center;">Купить игру</div>
@@ -1593,8 +1593,8 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
     <label class="season-option"><input type="radio" name="bundle-qty" value="all"><span>Все три игры</span><strong>1&nbsp;600&nbsp;₽</strong></label>
   </fieldset>
   <a class="btn btn-primary season-go" href="#one-game">Продолжить · 850 ₽</a>
-  <p class="season-picker-intro"><a href="/novogodnyaya-igra/">Посмотреть новогоднюю игру отдельно · 600&nbsp;₽&nbsp;↗</a></p>
-  <noscript><p><a href="/novogodnyaya-igra/#buy">Посмотреть новогодние наборы</a></p></noscript>
+  <p class="season-picker-intro"><a href="/">Посмотреть новогоднюю игру отдельно · 600&nbsp;₽&nbsp;↗</a></p>
+  <noscript><p><a href="/#buy">Посмотреть новогодние наборы</a></p></noscript>
 </section>
 <script>
 (() => {
@@ -1606,7 +1606,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
     const qty = picker.querySelector('input[name="bundle-qty"]:checked')?.value || 'one';
     const extra = picker.querySelector('input[name="bundle-addon"]:checked')?.value || picker.dataset.current;
     addon.hidden = qty !== 'two';
-    next.setAttribute('href', qty === 'one' ? '#one-game' : '/novogodnyaya-igra/?bundle=' + (qty === 'two' ? extra : 'all') + '#buy');
+    next.setAttribute('href', qty === 'one' ? '#one-game' : '/?bundle=' + (qty === 'two' ? extra : 'all') + '#buy');
     next.textContent = qty === 'one' ? 'Продолжить · 850 ₽' : qty === 'two' ? 'К набору · 1 300 ₽' : 'К набору · 1 600 ₽';
   };
   picker.addEventListener('change', render);
@@ -1773,8 +1773,8 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <li><a href="#vnutri">Когда играть</a></li>
 <li><a href="#kak-igrat">Как играть</a></li>
 <li><a href="#kupit">Выбрать игру</a></li>
-<li><a href="https://warmtalks.ru/">С детьми</a></li>
-<li><a href="/novogodnyaya-igra/">Новогодняя игра</a></li>
+<li><a href="https://warmtalks.ru/deti/">С детьми</a></li>
+<li><a href="/">Новогодняя игра</a></li>
 </ul>
 </div>
 <div>
