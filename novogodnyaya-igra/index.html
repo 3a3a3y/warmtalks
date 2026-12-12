@@ -11,7 +11,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Акварельный зимний двор и надпись «50 вопросов для новогоднего вечера»">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="images/favicon-32.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="brand.css"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="original-type.css"><link rel="stylesheet" href="garlands.css"><script src="garlands.js" defer></script><link rel="stylesheet" href="site-header.css"><link rel="stylesheet" href="new-year.css"></head>
+<link rel="icon" type="image/png" href="images/favicon-32.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="scenes.css"><link rel="stylesheet" href="brand.css"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="original-type.css"><link rel="stylesheet" href="garlands.css"><script src="garlands.js" defer></script><link rel="stylesheet" href="site-header.css"><link rel="stylesheet" href="new-year.css"><style>#sample-explanation{margin:12px auto 0}#sample-explanation>summary{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 12px;color:#664527;cursor:pointer;font:500 var(--type-body)/1.35 var(--sans);list-style:none}#sample-explanation>summary::-webkit-details-marker{display:none}#sample-explanation>summary::after{content:"+";font-size:1.2em;line-height:1}#sample-explanation[open]>summary::after{content:"\2212"}#sample-explanation>summary:focus-visible{outline:2px solid #8a5229;outline-offset:3px;border-radius:4px}#sample-explanation #sample-benefit::before{margin:8px auto 14px}</style></head>
 <body>
 
 <a class="skip-link" href="#about">Перейти к описанию игры</a>
@@ -86,7 +86,7 @@
         <div class="preview-sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
         <span id="sample-index">#1</span>
         <p id="sample-text">Продолжи фразу: "в этом году я впервые..."</p>
-        <p id="sample-benefit">«Я впервые сам доехал до бабушки». Мама помнит, как ждала сообщения «я приехал», бабушка — как он позвонил в дверь. И только он знает, каково ему было в автобусе. А потом папа расскажет, как сам в этом году впервые встал на коньки и долго не решался отпустить бортик. Может оказаться, что сыну очень знакомо это чувство, хотя на коньках он уже давно катается лучше папы.</p>
+        <details id="sample-explanation"><summary>Для чего этот вопрос?</summary><p id="sample-benefit">«Я впервые сам доехал до бабушки». Мама помнит, как ждала сообщения «я приехал», бабушка — как он позвонил в дверь. И только он знает, каково ему было в автобусе. А потом папа расскажет, как сам в этом году впервые встал на коньки и долго не решался отпустить бортик. Может оказаться, что сыну очень знакомо это чувство, хотя на коньках он уже давно катается лучше папы.</p></details>
       </div>
       <button type="button" id="next-card">Ещё один вопрос <span aria-hidden="true">↻</span></button>
       <a class="preview-buy" href="#buy">Выбрать набор от&nbsp;600&nbsp;₽ <span aria-hidden="true">↗</span></a>
@@ -167,6 +167,6 @@
 </main>
 <div class="preview-bar"><span>ДИЗАЙН-ПРОТОТИП · НОВЫЙ ГОД 2027</span></div>
 <footer class="wrap"><a href="#" class="brand"><span class="brand-mark">✳</span><span>тёплые&nbsp;разговоры</span></a><span>Авторская игра Полины Соколовой</span><nav class="footer-editions" aria-label="Другие версии"><a href="https://warmtalks.ru/">Детская версия ↗</a><a href="https://warmtalks.ru/vzroslye.html">Взрослая версия ↗</a></nav></footer>
-<script src="app.js"></script><script src="atelier/vendor/gsap.min.js"></script><script src="atelier/vendor/ScrollTrigger.min.js"></script></body></html>
+<script src="app.js"></script><script>document.getElementById("next-card").addEventListener("click",()=>{document.getElementById("sample-explanation").open=false});</script><script src="atelier/vendor/gsap.min.js"></script><script src="atelier/vendor/ScrollTrigger.min.js"></script></body></html>
 
 
