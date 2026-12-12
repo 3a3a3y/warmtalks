@@ -68,7 +68,7 @@ document.addEventListener('click', event => {
   const href = link.getAttribute('href');
   if (href === '#inside') recordEvent('sample_open');
   if (href === '#buy') recordEvent('offer_open');
-  if (href === 'https://warmtalks.ru/' || href === 'https://warmtalks.ru/vzroslye.html') {
+  if (href === 'https://warmtalks.ru/deti/' || href === 'https://warmtalks.ru/vzroslye.html') {
     recordEvent('other_edition_open', { edition_target: href });
   }
 });
