@@ -93,3 +93,19 @@ header.nav nav,header.nav .nav-buy,.button,.edition-button{ text-shadow:none; }
   .moments-section .moments { grid-template-columns: 1fr; }
   .moments-section .moments article { display: block; min-height: 0; border-radius: 20px; }
 }
+
+
+/* Keep the editorial copy readable at every viewport. */
+#landing #about {
+  width: 100%;
+  padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1124px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+#landing #about .about-copy { min-width: 0; width: 100%; max-width: 58ch; padding-top: 0; }
+#landing #about .about-copy .button { white-space: nowrap; }
+@media (max-width: 850px) {
+  #landing #about { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
