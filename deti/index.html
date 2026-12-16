@@ -368,7 +368,7 @@ footer { padding: 54px 0 112px; border-top: 1px solid var(--line); color: var(--
   .faq-q span { font-size: 18px; }
 }
 </style>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="https://yookassa.ru/integration/simplepay/css/yookassa_construct_form.css?v=1.34.0"><style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;500;600&amp;display=swap" rel="stylesheet"/><style>
 /* Layout correction: pain cards */
 .pain {
   display: grid;
@@ -1872,7 +1872,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 </ul>
             <div class="value-note">Вы покупаете не просто PDF с&nbsp;вопросами, а&nbsp;четыре года проделанной работы: тесты в&nbsp;семейных разговорах, отбор и&nbsp;много раз переписанные формулировки. Вам не&nbsp;нужно угадывать, что спросить и&nbsp;как начать&nbsp;- достаточно открыть одну карточку.</div>
 <button class="btn btn-primary" data-open-buy data-buy-source="pricing" type="button">Купить PDF за&nbsp;850&nbsp;₽</button>
-<div class="fineprint">Ссылка откроется сразу после оплаты. Оплата проходит через&nbsp;ЮKassa.</div>
+<div class="fineprint">PDF и Telegram откроются после оплаты. Ссылка придёт на почту.</div>
 </article>
 <article class="price-card reveal">
 <div class="price-label">Сувенирная версия</div>
@@ -2032,20 +2032,12 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <h2 id="buy-dialog-title">90 вопросов для тёплого разговора с ребёнком</h2>
 <div class="buy-dialog-price">850&nbsp;₽</div>
 <ul class="price-list">
-<li>Страница скачивания откроется сразу после оплаты</li>
+<li>Ссылка на PDF и игру в Telegram придёт на почту</li>
 <li>Можно играть с телефона или распечатать</li>
 <li>Инструкция и все 90 карточек внутри</li>
 </ul>
 <div class="pay-block">
-<form class="yoomoney-payment-form" action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8" data-payment-form>
-<div class="ym-hidden-inputs"><input name="shopSuccessURL" type="hidden" value="https://warmtalks.ru/dostup-deti.html"></div>
-<input name="customerNumber" type="hidden" value="Тёплые разговоры. С детьми">
-<div class="ym-payment-btn-block">
-<div class="ym-input-icon-rub ym-display-none"><input name="sum" placeholder="0.00" class="ym-input ym-sum-input ym-required-input" type="number" step="any" value="850"></div>
-<button data-text="Купить PDF за 850 ₽" class="ym-btn-pay ym-result-price"><span class="ym-text-crop">Купить PDF за&nbsp;850&nbsp;₽</span> <span class="ym-price-output"> 850,00&nbsp;₽</span></button><img src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.34.0" class="ym-logo" width="114" height="27" alt="ЮKassa">
-</div>
-<input name="shopId" type="hidden" value="1399180">
-</form>
+<div class="yoomoney-payment-form"><a class="btn btn-primary" data-checkout-link href="https://functions.yandexcloud.net/d4eq1o4p1blujbr86a94?bundle=kids-only">Перейти к оплате · 850 ₽</a><p class="fineprint">На указанную почту придёт ссылка: можно скачать PDF и открыть игру в Telegram.</p></div>
 </div>
 <div class="buy-dialog-proof" aria-label="Отзывы покупателей">
 <blockquote>«Я решила сразу опробовать карточки и обалдела от ответа ребёнка».</blockquote>
@@ -2054,7 +2046,7 @@ mark.hl{background:var(--lime);color:inherit;padding:.04em .14em;border-radius:.
 <p class="buy-dialog-help">Без регистрации. Оплата проходит через ЮKassa. Если ссылка потеряется или файл не откроется, напишите на <a href="mailto:pollyb@yandex.ru">pollyb@yandex.ru</a> - отправим игру вручную.</p>
 </article>
 </dialog>
-<script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.34.0"></script>
+
 <script>
     const questions = [
       { num: "№ 27", text: "Если бы у твоих чувств была погода, какая погода у тебя сейчас?" },
@@ -2197,7 +2189,7 @@ function wtCopy(){
 <script id="conversion-flow">
 (function () {
   var dialog = document.getElementById('buy-dialog');
-  var paymentForm = document.querySelector('[data-payment-form]');
+  var paymentForm = document.querySelector('[data-checkout-link]');
   var paymentStarted = false;
 
   function goal(name, params) {
@@ -2240,9 +2232,7 @@ function wtCopy(){
   }
 
   if (paymentForm) {
-    paymentForm.addEventListener('submit', trackPaymentStart);
-    var paymentButton = paymentForm.querySelector('.ym-btn-pay');
-    if (paymentButton) paymentButton.addEventListener('click', trackPaymentStart);
+    paymentForm.addEventListener('click', trackPaymentStart);
   }
 
   var preview = document.getElementById('primer');
